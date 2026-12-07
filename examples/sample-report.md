@@ -23,8 +23,9 @@
 
 ## Stale branches
 
-- `2024-01-01T10:00:00Z`: unknown days
-- `2024-03-02T10:00:00Z`: unknown days
+- `
+stale`: 1071 days
+- `main`: 1010 days
 
 ## TODO markers
 

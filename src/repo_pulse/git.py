@@ -53,14 +53,14 @@ class GitReader:
             try: authored = datetime.fromisoformat(header[3])
             except ValueError: continue
             commits.append(Commit(header[0], header[1], header[2], authored, tuple(changes)))
-        refs = self._run(["for-each-ref", "--format=%(refname:short)%00%(committerdate:iso-strict)", "refs/heads/"], check=False)
+        refs = self._run(["for-each-ref", "--format=%(refname:short)%00%(committerdate:iso-strict)%00", "refs/heads/"], check=False)
         branches = []
-        for line in refs.split("\0"):
-            parts = line.split("\n", 1)
-            if len(parts) != 2: continue
-            try: last = datetime.fromisoformat(parts[1])
+        ref_parts = [part for part in refs.split("\0") if part]
+        for index in range(0, len(ref_parts) - 1, 2):
+            name, timestamp = ref_parts[index], ref_parts[index + 1]
+            try: last = datetime.fromisoformat(timestamp.strip())
             except ValueError: last = None
-            branches.append(Branch(parts[0], last))
+            branches.append(Branch(name, last))
         files_raw = self._run(["ls-files", "-z"], check=False)
         tracked = []
         for path in files_raw.split("\0"):
