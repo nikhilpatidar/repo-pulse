@@ -42,6 +42,7 @@ class GitReader:
         commits: list[Commit] = []
         for record in raw.split("\x1e"):
             record = record.strip("\n")
+            if record.startswith("\x1e"): record = record[1:]
             if not record: continue
             lines = record.splitlines(); header = lines[0].split("\x1f")
             if len(header) != 4: continue
