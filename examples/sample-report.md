@@ -23,9 +23,8 @@
 
 ## Stale branches
 
-- `
-stale`: 1071 days
 - `main`: 1010 days
+- `stale`: 1071 days
 
 ## TODO markers
 

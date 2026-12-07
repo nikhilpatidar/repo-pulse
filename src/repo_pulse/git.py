@@ -57,7 +57,7 @@ class GitReader:
         branches = []
         ref_parts = [part for part in refs.split("\0") if part]
         for index in range(0, len(ref_parts) - 1, 2):
-            name, timestamp = ref_parts[index], ref_parts[index + 1]
+            name, timestamp = ref_parts[index].strip(), ref_parts[index + 1].strip()
             try: last = datetime.fromisoformat(timestamp.strip())
             except ValueError: last = None
             branches.append(Branch(name, last))
