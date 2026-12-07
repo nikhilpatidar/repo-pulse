@@ -39,10 +39,22 @@ class GitCommandError(GitError):
     """A Git command failed or timed out."""
 
 
+def parse_iso8601(text: str) -> datetime:
+    """Parse an ISO-8601 timestamp, including a trailing ``Z`` for UTC.
+
+    Git prints ``Z`` for UTC offsets. Python 3.10's ``fromisoformat`` rejects that
+    suffix, so it is rewritten to ``+00:00`` first. Raises ``ValueError`` on bad input.
+    """
+    cleaned = text.strip()
+    if cleaned[-1:] in ("Z", "z"):
+        cleaned = cleaned[:-1] + "+00:00"
+    return datetime.fromisoformat(cleaned)
+
+
 def _parse_timestamp(text: str) -> datetime | None:
-    """Parse a strict ISO-8601 timestamp as printed by Git, or return None."""
+    """Parse a timestamp printed by Git, or return None when it cannot be read."""
     try:
-        return datetime.fromisoformat(text.strip())
+        return parse_iso8601(text)
     except ValueError:
         return None
 

@@ -9,7 +9,7 @@ from datetime import datetime
 
 from . import __version__
 from .analysis import DEFAULT_LARGE_THRESHOLD, DEFAULT_STALE_DAYS, analyze
-from .git import GitError, GitReader
+from .git import GitError, GitReader, parse_iso8601
 from .render import (
     ALL_SECTIONS,
     CONTRIBUTORS,
@@ -46,7 +46,7 @@ COMMAND_SECTIONS: dict[str, frozenset[str]] = {
 def _date(value: str) -> datetime:
     """Parse a YYYY-MM-DD or ISO-8601 date. Naive values are interpreted as local time."""
     try:
-        parsed = datetime.fromisoformat(value)
+        parsed = parse_iso8601(value)
     except ValueError as exc:
         raise argparse.ArgumentTypeError(f"invalid date {value!r}; use YYYY-MM-DD") from exc
     return parsed if parsed.tzinfo is not None else parsed.astimezone()

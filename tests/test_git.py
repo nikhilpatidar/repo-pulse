@@ -106,6 +106,15 @@ class GitReaderTests(unittest.TestCase):
         branches = {b.name: b for b in GitReader(repo.path).collect().branches}
         self.assertEqual(branches["old"].last_commit.year, 2024)
 
+    def test_utc_commits_with_git_z_suffix_are_parsed(self):
+        # Git prints "Z" for +0000 offsets; this used to be dropped on Python 3.10.
+        repo = self.fixture()
+        repo.commit("utc", when=FIRST, files={"a.txt": "a\n"})
+        data = GitReader(repo.path).collect()
+        self.assertEqual(len(data.commits), 1)
+        self.assertEqual(data.commits[0].authored_at.utcoffset().total_seconds(), 0)
+        self.assertEqual(data.branches[0].last_commit.year, 2024)
+
     def test_missing_path_is_a_repository_error(self):
         with self.assertRaisesRegex(NotRepositoryError, "does not exist"):
             GitReader(self.root / "missing")

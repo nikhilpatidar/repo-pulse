@@ -8,6 +8,7 @@
 - A missing `--repo` path reports "repository path does not exist" instead of the misleading "git is not installed".
 - Running from a subdirectory reports paths relative to the repository root, so file reads and `git log` paths agree.
 - `--top` rejects values below 1 instead of silently slicing lists.
+- Python 3.10 dropped every commit and branch date, because Git prints `Z` for UTC and Python 3.10 cannot parse it.
 - Symlinks, submodules, and deleted files are no longer read or counted.
 - Binary files are never scanned for TODO markers. Files over 5 MB are not read.
 - Binary changes are counted as one change with zero lines instead of being dropped.
