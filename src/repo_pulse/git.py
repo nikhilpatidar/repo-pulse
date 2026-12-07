@@ -35,14 +35,13 @@ class GitReader:
         return proc.stdout
     def collect(self, since: datetime | None = None) -> RepositoryData:
         self._run(["rev-parse", "--git-dir"])
-        args = ["log", "--all", "--date=iso-strict", "--format=%H%x1f%an%x1f%ae%x1f%aI%x1e", "--numstat"]
+        args = ["log", "--all", "--date=iso-strict", "--format=%x1e%H%x1f%an%x1f%ae%x1f%aI", "--numstat"]
         if since:
             args.extend([f"--since={since.isoformat()}"])
         raw = self._run(args, check=False)
         commits: list[Commit] = []
         for record in raw.split("\x1e"):
             record = record.strip("\n")
-            if record.startswith("\x1e"): record = record[1:]
             if not record: continue
             lines = record.splitlines(); header = lines[0].split("\x1f")
             if len(header) != 4: continue

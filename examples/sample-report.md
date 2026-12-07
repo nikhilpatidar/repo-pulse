@@ -1,20 +1,25 @@
 # Repository health
 
-- Commits: **1**
-- Commits per week: **7.00**
-- Active days: **1**
-- Bus factor: **1**
+- Commits: **3**
+- Commits per week: **0.35**
+- Active days: **3**
+- Bus factor: **2**
 
 ## Contributors
 
 | Contributor | Commits | Share |
 |---|---:|---:|
-| Sam <sam@example.com> | 1 | 100.0% |
+| Sam <sam@example.com> | 1 | 33.3% |
+| Alex <alex@example.com> | 1 | 33.3% |
+| Demo <demo@example.com> | 1 | 33.3% |
 
 ## Hotspots
 
 | File | Changes | Added | Removed |
 |---|---:|---:|---:|
+| README.md | 1 | 2 | 0 |
+| app.py | 1 | 2 | 0 |
+| data.txt | 1 | 2 | 0 |
 
 ## Stale branches
 

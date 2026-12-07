@@ -1,6 +1,6 @@
 .PHONY: test lint run-demo clean
 test:
-	python -m unittest discover -s tests -v
+	PYTHONPATH=src python3 -m unittest discover -s tests -v
 lint:
 	ruff check src tests
 run-demo:
