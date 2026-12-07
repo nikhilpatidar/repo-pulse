@@ -23,9 +23,9 @@ repo-pulse summary --since 2024-01-01
 
 ```text
 Repository health
-Commits: 3
-Commits/week: 0.03
-Active days: 3
+Commits: 4
+Commits/week: 0.46
+Active days: 4
 Bus factor: 2
 ```
 
@@ -33,21 +33,26 @@ Bus factor: 2
 
 ```text
 Hotspots
+  README.md: 1 changes (+2/-0)
   app.py: 1 changes (+2/-0)
+  data.txt: 1 changes (+2/-0)
 ```
 
 ### contributors
 
 ```text
 Contributors
-  Alex <alex@example.com>: 1 (33.3%)
+  Sam <sam@example.com>: 2 (50.0%)
+  Alex <alex@example.com>: 1 (25.0%)
+  Demo <demo@example.com>: 1 (25.0%)
 ```
 
 ### stale-branches
 
 ```text
 Stale branches
-  stale: 100 days
+  main: 1010 days
+  stale: 1071 days
 ```
 
 ### todos
@@ -55,15 +60,17 @@ Stale branches
 ```text
 TODO markers
   README.md: TODO 1, FIXME 0, HACK 0
+  app.py: TODO 0, FIXME 1, HACK 0
+  data.txt: TODO 0, FIXME 0, HACK 1
 ```
 
 ### report
 
 ```text
 Repository health
-Commits: 3
-Commits/week: 0.03
-Active days: 3
+Commits: 4
+Commits/week: 0.46
+Active days: 4
 Bus factor: 2
 ```
 
