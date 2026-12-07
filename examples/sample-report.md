@@ -1,17 +1,17 @@
 # Repository health
 
-- Commits: **3**
-- Commits per week: **0.35**
-- Active days: **3**
+- Commits: **4**
+- Commits per week: **0.46**
+- Active days: **4**
 - Bus factor: **2**
 
 ## Contributors
 
 | Contributor | Commits | Share |
 |---|---:|---:|
-| Sam <sam@example.com> | 1 | 33.3% |
-| Alex <alex@example.com> | 1 | 33.3% |
-| Demo <demo@example.com> | 1 | 33.3% |
+| Sam <sam@example.com> | 2 | 50.0% |
+| Alex <alex@example.com> | 1 | 25.0% |
+| Demo <demo@example.com> | 1 | 25.0% |
 
 ## Hotspots
 
@@ -32,3 +32,4 @@
 
 ## Large files
 
+- `large.bin`: 1100000 bytes
