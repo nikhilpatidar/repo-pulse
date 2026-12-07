@@ -10,7 +10,7 @@ def _jsonable(result: AnalysisResult) -> dict:
     def convert(obj):
         if isinstance(obj, datetime): return obj.isoformat()
         if isinstance(obj, dict): return {k: convert(v) for k, v in obj.items()}
-        if isinstance(obj, list): return [convert(v) for v in obj]
+        if isinstance(obj, (list, tuple)): return [convert(v) for v in obj]
         return obj
     return convert(value)
 
