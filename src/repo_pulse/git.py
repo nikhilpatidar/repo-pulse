@@ -53,10 +53,10 @@ class GitReader:
             try: authored = datetime.fromisoformat(header[3])
             except ValueError: continue
             commits.append(Commit(header[0], header[1], header[2], authored, tuple(changes)))
-        refs = self._run(["for-each-ref", "--format=%(refname:short)%x1f%(committerdate:iso-strict)", "refs/heads/"], check=False)
+        refs = self._run(["for-each-ref", "--format=%(refname:short)%00%(committerdate:iso-strict)", "refs/heads/"], check=False)
         branches = []
-        for line in refs.splitlines():
-            parts = line.split("\x1f", 1)
+        for line in refs.split("\0"):
+            parts = line.split("\n", 1)
             if len(parts) != 2: continue
             try: last = datetime.fromisoformat(parts[1])
             except ValueError: last = None
